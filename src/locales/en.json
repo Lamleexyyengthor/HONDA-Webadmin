@@ -1,0 +1,59 @@
+{
+  "sidebar": {
+    "home": "Dasboard",
+    "manageAgents": "Manage Dealer",
+    "accessRights": "Permission",
+    "messageManagement": "Message Management",
+    "customerTypes": "Customer Type",
+    "reports": "Report",
+    "logout": "Logout"
+  },
+  "dashboard": {
+    "user": "users",
+    "userNew": "new users",
+    "oreder": "Dealer order",
+    "car": "Car",
+    "admin": "Admin",
+    "repair": "Repair",
+    "message": "Message",
+    "monthlySales": "Monthly sales"
+  },
+  "dealer": {
+    "edit": "Edit Dealer",
+    "btn1": "All Vehicles",
+    "btn2": "Vehicles in Production",
+    "btn3": "Newly Arrived Vehicles",
+    "btn4": "Sold Vehicles",
+    "btn5": "Import History"
+  },
+  "table": {
+    "fullname": "Full Name",
+    "address": "Address",
+    "phone": "Phone",
+    "username": "Username",
+    "password": "Psassword",
+    "position": "Position",
+    "eye": "detail",
+    "pen": "edit",
+    "save": "Save",
+    "cancel": "Cancel",
+    "success": "Success",
+    "fail": "Fail"
+  },
+  "vehicle": {
+    "import_date": "Import Date",
+    "title": "Vehicle name",
+    "color": "Car Color",
+    "car_type": "Car Type",
+    "engine_number": "Engine Number",
+    "chassis_number": "VIN",
+    "status": "status"
+  },
+  "access": {
+    "tab1": "Manage access rights",
+    "tab2": "Manage user"
+  },
+  "search": "Search",
+  "import": "Import",
+  "export": "Export"
+}
