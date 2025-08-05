@@ -37,7 +37,7 @@ const Navbar = () => {
         },
         {
             label: t('sidebar.reports'),
-            href: "/#",
+            href: "/reports",
         },
         {
             label: t('navbar.logout'),
@@ -45,7 +45,7 @@ const Navbar = () => {
         },
     ];
     return (
-        <div className='w-full h-full border-b-2 '>
+        <div className='w-full h-full border-b-2 ' suppressHydrationWarning>
             <div className='w-full h-full px-4 flex justify-between items-center'>
                 <div className=' flex justify-start items-center gap-2'>
                     <AiOutlineAlignLeft size={30} />

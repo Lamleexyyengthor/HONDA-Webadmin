@@ -15,13 +15,36 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { useTranslation } from "react-i18next"
 import { MdEdit } from "react-icons/md"
-
 import { toast } from "sonner"
+import { useState } from "react"
+
 export function Edit({ data }: any) {
     const { t } = useTranslation();
+    const [formData, setFormData] = useState({
+        fullname: data?.fullname || "",
+        address: data?.address || "",
+        phone: data?.phone || "",
+        username: data?.username || "",
+        password: data?.password || "",
+    });
+
+    const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+        setFormData({ ...formData, [e.target.name]: e.target.value });
+    };
+
+    const handleUpdate = (e: React.FormEvent) => {
+        e.preventDefault();
+        const dealers: any[] = JSON.parse(localStorage.getItem("dealers") || "[]");
+        const updatedDealers = dealers.map((dealer: any) =>
+            dealer.username === formData.username ? { ...dealer, ...formData } : dealer
+        );
+        localStorage.setItem("dealers", JSON.stringify(updatedDealers));
+        window.location.reload();
+    };
+
     return (
-        <Dialog >
-            <form >
+        <Dialog>
+            <form>
                 <DialogTrigger asChild>
                     <MdEdit size={20} className=" text-orange-500 hover:cursor-pointer" />
                 </DialogTrigger>
@@ -32,23 +55,28 @@ export function Edit({ data }: any) {
                     <div className="grid gap-4">
                         <div className="grid gap-3">
                             <Label htmlFor="fullname">{t('table.fullname')}</Label>
-                            <Input tabIndex={-1} aria-hidden="true" type="text" className='text-foreground bg-background ' defaultValue={data?.fullname} />
+                            <Input tabIndex={-1} name="fullname" type="text" className='text-foreground bg-background'
+                                value={formData.fullname} onChange={handleChange} />
                         </div>
                         <div className="grid gap-3">
                             <Label htmlFor="address">{t('table.address')}</Label>
-                            <Input tabIndex={-1} aria-hidden="true" type="text" className='text-foreground bg-background' defaultValue={data?.address} />
+                            <Input tabIndex={-1} name="address" type="text" className='text-foreground bg-background'
+                                value={formData.address} onChange={handleChange} />
                         </div>
                         <div className="grid gap-3">
                             <Label htmlFor="phone">{t('table.phone')}</Label>
-                            <Input tabIndex={-1} aria-hidden="true" type="text" className='text-foreground bg-background' defaultValue={data?.phone} />
+                            <Input tabIndex={-1} name="phone" type="text" className='text-foreground bg-background'
+                                value={formData.phone} onChange={handleChange} />
                         </div>
                         <div className="grid gap-3">
                             <Label htmlFor="username">{t('table.username')}</Label>
-                            <Input tabIndex={-1} aria-hidden="true" type="text" name="username" defaultValue={data?.username} />
+                            <Input tabIndex={-1} type="text" name="username"
+                                value={formData.username} onChange={handleChange} />
                         </div>
                         <div className="grid gap-3">
                             <Label htmlFor="password">{t('table.password')}</Label>
-                            <Input type="text" name="password" defaultValue={data?.password} />
+                            <Input tabIndex={-1} type="text" name="password"
+                                value={formData.password} onChange={handleChange} />
                         </div>
                     </div>
                     <DialogFooter>
@@ -56,14 +84,8 @@ export function Edit({ data }: any) {
                             <Button variant="outline">{t('table.cancel')}</Button>
                         </DialogClose>
                         <DialogClose asChild>
-                            <Button type="submit" onClick={() => {
-                                toast(t('table.success'), {
-                                    description: 'ແກ້ໄຂ ຕົວແທນສຳເລັດ',
-                                })
-                                return <DialogClose />
-                            }} className="bg-green-500 text-white hover:bg-green-700">{t('table.save')}</Button>
+                            <Button onClick={handleUpdate} className="bg-green-500 text-white hover:bg-green-700">{t('table.save')}</Button>
                         </DialogClose>
-
                     </DialogFooter>
                 </DialogContent>
             </form>

@@ -40,22 +40,22 @@ export default function Sidebar() {
         {
             icon: <FaUsers className="w-5 h-5" />,
             label: t('sidebar.customerTypes'),
-            href: "/customer-types",
+            href: "/customer-type",
         },
         {
             icon: <FaChartPie className="w-5 h-5" />,
             label: t('sidebar.reports'),
-            href: "/#",
+            href: "/reports",
         },
         {
             icon: <IoLogOut className="w-5 h-5" />,
-            label: t('navbar.logout'),
-            href: "/LogOut",
+            label: t('sidebar.logout'),
+            href: "/logOut",
         },
     ];
 
     return (
-        <div className="h-screen  border-2 shadow-lg" suppressHydrationWarning>
+        <div className="h-screen  border-2 shadow-lg">
             <div className="pt-10 flex justify-center items-center">
             <Image alt="logo" src={"/logo/Honda_Logo.svg"} width={90} height={90}/>
             </div>

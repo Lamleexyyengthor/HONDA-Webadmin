@@ -33,6 +33,9 @@ export function VehicleList({ data = [] }: any) {
 
     React.useEffect(() => {
         setCurrentData(paginatedData)
+    }, [])
+     React.useEffect(() => {
+        setCurrentData(paginatedData)
     }, [currentPage])
     return (
         <>

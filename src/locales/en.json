@@ -35,6 +35,7 @@
     "position": "Position",
     "eye": "detail",
     "pen": "edit",
+    "del":"delete",
     "save": "Save",
     "cancel": "Cancel",
     "success": "Success",

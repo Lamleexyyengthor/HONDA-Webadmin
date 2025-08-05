@@ -15,11 +15,19 @@ import { useTranslation } from "react-i18next"
 import { FaRegEye } from "react-icons/fa";
 import { MdEdit } from "react-icons/md";
 import { Edit } from "./Edit";
-
+import { FaRecycle } from "react-icons/fa6";
+import { MdDelete } from "react-icons/md";
 
 
 export function DealerList({ data = [] }: any) {
-    const { t } = useTranslation()
+    // console.log(data)
+    const { t } = useTranslation();
+    const handleDelete = (username: string) => {
+        const dealers: [] = JSON.parse(localStorage.getItem("dealers") || "{}");
+        const delDealers = dealers.filter((x:any) => x.username !== username)
+        localStorage.setItem("dealers",JSON.stringify(delDealers));
+        window.location.reload();
+    }
     return (
         <Table>
             <TableHeader>
@@ -44,7 +52,7 @@ export function DealerList({ data = [] }: any) {
                             <div className=" flex justify-center items-center gap-3">
                                 <Tooltip>
                                     <TooltipTrigger asChild>
-                                        <Link href={"/dealers/detail?data="+encodeURIComponent(JSON.stringify(item))}>
+                                        <Link href={"/dealers/detail?data=" + encodeURIComponent(JSON.stringify(item))}>
                                             <FaRegEye size={20} className=" text-blue-500 " />
                                         </Link>
                                         {/* <Button variant="outline">Hover</Button> */}
@@ -54,6 +62,17 @@ export function DealerList({ data = [] }: any) {
                                     </TooltipContent>
                                 </Tooltip>
                                 <Edit data={item} />
+                                <Tooltip>
+                                    <TooltipTrigger asChild>
+                                        <div onClick={() => handleDelete(item.username)}>
+                                            <MdDelete size={20} className=" text-red-500 " />
+                                        </div>
+                                        {/* <Button variant="outline">Hover</Button> */}
+                                    </TooltipTrigger>
+                                    <TooltipContent >
+                                        <p className=" text-card-foreground">{t('table.del')}</p>
+                                    </TooltipContent>
+                                </Tooltip>
                             </div>
 
                         </TableCell>
