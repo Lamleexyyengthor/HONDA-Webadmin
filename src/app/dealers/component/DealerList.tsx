@@ -24,41 +24,43 @@ export function DealerList({ data = [] }: any) {
     const { t } = useTranslation();
     const handleDelete = (username: string) => {
         const dealers: [] = JSON.parse(localStorage.getItem("dealers") || "{}");
-        const delDealers = dealers.filter((x:any) => x.username !== username)
-        localStorage.setItem("dealers",JSON.stringify(delDealers));
+        const delDealers = dealers.filter((x: any) => x.username !== username)
+        localStorage.setItem("dealers", JSON.stringify(delDealers));
         window.location.reload();
     }
     return (
-        <Table>
-            <TableHeader>
-                <TableRow>
-                    <TableHead className="">{t("table.fullname")}</TableHead>
-                    <TableHead>{t("table.address")}</TableHead>
-                    <TableHead>{t("table.phone")}</TableHead>
-                    <TableHead>{t("table.username")}</TableHead>
-                    <TableHead>{t("table.password")}</TableHead>
+        <Table className=" rounded-lg overflow-hidden">
+            <TableHeader className=" ">
+                <TableRow className=" bg-my-active hover:bg-my-active ">
+                    <TableHead className="text-white text-center">{"ຊື່ສາຂາ"}</TableHead>
+                    <TableHead className="text-white text-center">{t("table.address")}</TableHead>
+                    <TableHead className="text-white text-center">{t("table.phone")}</TableHead>
+                    <TableHead className="text-white text-center">{"ພາກ"}</TableHead>
+                    <TableHead className="text-white text-center">{t("table.username")}</TableHead>
+                    <TableHead className="text-white text-center">{t("table.password")}</TableHead>
                     <TableHead className="text-right"></TableHead>
                 </TableRow>
             </TableHeader>
             <TableBody>
                 {data.map((item: any) => (
-                    <TableRow key={item.username} className=" dark:hover:bg-background hover:bg-primary hover:text-foreground">
-                        <TableCell className="font-medium">{item.fullname}</TableCell>
-                        <TableCell>{item.address}</TableCell>
-                        <TableCell>{item.phone}</TableCell>
-                        <TableCell>{item.username}</TableCell>
-                        <TableCell>{item.password}</TableCell>
-                        <TableCell>
+                    <TableRow key={item.name} className="">
+                        <TableCell className="font-medium py-2 text-center">{item.name}</TableCell>
+                        <TableCell className=" text-center">{item.address}</TableCell>
+                        <TableCell className=" text-center">{item.phone}</TableCell>
+                        <TableCell className=" text-center">{item.area}</TableCell>
+                        <TableCell className=" text-center">{item.username}</TableCell>
+                        <TableCell className=" text-center">{item.password}</TableCell>
+                        <TableCell className=" text-center">
                             <div className=" flex justify-center items-center gap-3">
                                 <Tooltip>
                                     <TooltipTrigger asChild>
-                                        <Link href={"/dealers/detail?data=" + encodeURIComponent(JSON.stringify(item))}>
+                                        <Link href={"/dealers/detail?name=" + item.name}>
                                             <FaRegEye size={20} className=" text-blue-500 " />
                                         </Link>
                                         {/* <Button variant="outline">Hover</Button> */}
                                     </TooltipTrigger>
                                     <TooltipContent >
-                                        <p className=" text-card-foreground">{t('table.eye')}</p>
+                                        <p className="">{t('table.eye')}</p>
                                     </TooltipContent>
                                 </Tooltip>
                                 <Edit data={item} />

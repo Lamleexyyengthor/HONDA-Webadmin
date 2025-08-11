@@ -31,14 +31,14 @@ export default function LanguageSwitcher() {
           <span className="sr-only text-black">Toggle</span>
         </Button>
       </DropdownMenuTrigger>
-      <DropdownMenuContent align="end">
+      {/* <DropdownMenuContent align="end">
         <DropdownMenuItem onClick={() => changeLanguage("la")}>
           ລາວ
         </DropdownMenuItem>
         <DropdownMenuItem onClick={() => changeLanguage("en")}>
           Enlish
         </DropdownMenuItem>
-      </DropdownMenuContent>
+      </DropdownMenuContent> */}
     </DropdownMenu>
   );
 }

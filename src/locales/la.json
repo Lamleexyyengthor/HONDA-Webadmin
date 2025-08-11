@@ -1,9 +1,9 @@
 {
   "sidebar": {
     "home": "ໜ້າຫຼັກ",
-    "manageAgents": "ຈັດການຕົວແທນ",
-    "accessRights": "ສິດເຂົ້າໃຊ້",
-    "messageManagement": "ຈັດການການສົ່ງຂໍ້ຄວາມ",
+    "manageAgents": "ຕົວແທນ",
+    "accessRights": "ຜູ້ດູແລ",
+    "messageManagement": "ແຈ້ງເຕືອນ",
     "customerTypes": "ປະເພດລູກຄ້າ",
     "reports": "ລາຍງານ",
     "logout": "ອອກຈາກລະບົບ"
@@ -16,7 +16,7 @@
     "admin": "ຜູ້ດູແລ",
     "repair": "ສ້ອມແປງ",
     "message": "ຂໍຄວາມທັງໝົດ",
-    "monthlySales": "ຍອດຂາຍລາຍເດືອນ"
+    "monthlySales": "ຍອດຂາຍປະຈຳເດືອນ"
   },
   "dealer": {
     "edit": "ແກ້ໄຂ ຕົວແທນ",

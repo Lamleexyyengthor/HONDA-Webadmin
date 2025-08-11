@@ -21,9 +21,10 @@ import { useState } from "react"
 export function Edit({ data }: any) {
     const { t } = useTranslation();
     const [formData, setFormData] = useState({
-        fullname: data?.fullname || "",
+        name: data?.name || "",
         address: data?.address || "",
         phone: data?.phone || "",
+        area: data?.area || "",
         username: data?.username || "",
         password: data?.password || "",
     });
@@ -54,9 +55,9 @@ export function Edit({ data }: any) {
                     </DialogHeader>
                     <div className="grid gap-4">
                         <div className="grid gap-3">
-                            <Label htmlFor="fullname">{t('table.fullname')}</Label>
+                            <Label htmlFor="fullname">ຊື່ສາຂາ</Label>
                             <Input tabIndex={-1} name="fullname" type="text" className='text-foreground bg-background'
-                                value={formData.fullname} onChange={handleChange} />
+                                value={formData.name} onChange={handleChange} />
                         </div>
                         <div className="grid gap-3">
                             <Label htmlFor="address">{t('table.address')}</Label>
@@ -67,6 +68,11 @@ export function Edit({ data }: any) {
                             <Label htmlFor="phone">{t('table.phone')}</Label>
                             <Input tabIndex={-1} name="phone" type="text" className='text-foreground bg-background'
                                 value={formData.phone} onChange={handleChange} />
+                        </div>
+                        <div className="grid gap-3">
+                            <Label htmlFor="phone">ພາກ</Label>
+                            <Input tabIndex={-1} name="area" type="text" className='text-foreground bg-background'
+                                value={formData.area} onChange={handleChange} />
                         </div>
                         <div className="grid gap-3">
                             <Label htmlFor="username">{t('table.username')}</Label>
