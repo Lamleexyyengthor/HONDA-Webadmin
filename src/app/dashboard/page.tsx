@@ -30,7 +30,6 @@ export default function Dashboard() {
                     </div>
                     <div className=" w-full bg-card rounded-lg text-card-foreground p-4 shadow-lg border">
                         <OrderList />
-
                     </div>
                 </div>
             </section>
