@@ -1,12 +1,12 @@
 [
     {
         "id": "NCX001",
-        "name": "New Chip Xeng (Wattay)",
+        "name": "ລາວຮອນດາ",
         "area": "NCX group",
         "phone": "020 56388013",
-        "address": "wattay,Vientiane",
-        "username": "NCXWT01",
-        "password": "@qwert1234",
+        "address": "Nongvienkham",
+        "username": "RJOYS",
+        "password": "@12345678910",
         "reports": {
             "car_sales": {
                 "target": {

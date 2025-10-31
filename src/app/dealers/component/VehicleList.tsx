@@ -62,8 +62,8 @@ export function VehicleList({ data = [] }: any) {
                                 </TableRow>
                             </TableHeader>
                             <TableBody>
-                                {currentData.map((item: any) => (
-                                    <TableRow key={item.username} className="">
+                                {currentData.map((item: any,index: number) => (
+                                    <TableRow key={index} className="">
                                         <TableCell className="font-medium text-center">{item.import_date}</TableCell>
                                         <TableCell className=" text-center">{item.title}</TableCell>
                                         <TableCell className=" text-center">{item.color}</TableCell>
